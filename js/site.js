@@ -135,6 +135,69 @@
     if (n) el.textContent = n;
   });
 
+  /* ---------- "What's new" tab in the top bar ----------
+     Lists the News & Events cards (newest first). To add an item, add a card
+     to the News & Events section; this tab picks it up on its own. */
+  var upd = document.querySelector('[data-updates]');
+  if (upd) {
+    var updList = upd.querySelector('[data-updates-list]');
+    var updTab = upd.querySelector('.updates-tab');
+    var updPanel = upd.querySelector('.updates-panel');
+    var items = Array.prototype.map.call(document.querySelectorAll('#news-events .grid > div'), function (card) {
+      var dateEl = card.querySelector('.text-sm.text-secondary');
+      var kindEl = card.querySelector('.rounded-full');
+      var titleEl = card.querySelector('h3');
+      var d = dateEl ? new Date(dateEl.textContent.trim()) : null;
+      return {
+        date: d && !isNaN(d) ? d : null,
+        kind: kindEl ? kindEl.textContent.trim() : '',
+        title: titleEl ? titleEl.textContent.trim() : ''
+      };
+    }).filter(function (it) { return it.title; });
+    items.sort(function (a, b) { return (b.date || 0) - (a.date || 0); });
+    items.slice(0, 5).forEach(function (it) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#news-events';
+      var cal = document.createElement('span');
+      cal.className = 'updates-cal';
+      cal.setAttribute('aria-hidden', 'true');
+      if (it.date) {
+        var b = document.createElement('b'); b.textContent = it.date.getDate();
+        var sm = document.createElement('small');
+        sm.textContent = it.date.toLocaleString('en', { month: 'short' }) + ' ' + String(it.date.getFullYear()).slice(2);
+        cal.appendChild(b); cal.appendChild(sm);
+      }
+      var body = document.createElement('span');
+      if (it.kind) {
+        var k = document.createElement('span'); k.className = 'updates-kind'; k.textContent = it.kind;
+        body.appendChild(k);
+      }
+      var t = document.createElement('span'); t.className = 'updates-title'; t.textContent = it.title;
+      body.appendChild(t);
+      a.appendChild(cal); a.appendChild(body);
+      li.appendChild(a);
+      updList.appendChild(li);
+    });
+    if (items.length) {
+      upd.querySelector('[data-updates-count]').textContent = Math.min(items.length, 5);
+      upd.hidden = false;
+      var setOpen = function (open) {
+        updTab.setAttribute('aria-expanded', String(open));
+        updPanel.hidden = !open;
+      };
+      updTab.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setOpen(updPanel.hidden);
+      });
+      updPanel.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+      document.addEventListener('click', function (e) { if (!upd.contains(e.target)) setOpen(false); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !updPanel.hidden) { setOpen(false); updTab.focus(); }
+      });
+    }
+  }
+
   /* ---------- Toggle buttons that show/hide a panel (e.g. product "Description") ---------- */
   document.querySelectorAll('[data-toggle-panel]').forEach(function (btn) {
     var panel = document.getElementById(btn.getAttribute('aria-controls'));
