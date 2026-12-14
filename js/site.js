@@ -101,7 +101,8 @@
           swap(t, 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-300', 'bg-green-500 text-white');
           var msg = document.createElement('p');
           msg.className = 'text-green-600 text-xs mt-1 flex items-center gap-1';
-          var label = t.previousElementSibling.textContent.indexOf('@') !== -1 ? 'Email address copied!' : 'Subject line copied!';
+          var hi = document.documentElement.lang === 'hi';
+          var label = t.previousElementSibling.textContent.indexOf('@') !== -1 ? (hi ? 'ईमेल पता कॉपी हो गया!' : 'Email address copied!') : (hi ? 'विषय पंक्ति कॉपी हो गई!' : 'Subject line copied!');
           msg.innerHTML = checkTpl.innerHTML.replace('h-4 w-4', 'h-3 w-3') + label;
           t.parentElement.insertAdjacentElement('afterend', msg);
           clearTimeout(timers[label]);
@@ -136,8 +137,9 @@
   });
 
   /* ---------- "What's new" tab in the top bar ----------
-     Lists the News & Events cards (newest first). To add an item, add a card
-     to the News & Events section; this tab picks it up on its own. */
+     Lists the News & Events cards dated in the last month or in the future
+     (newest first). To add an item, add a card to the News & Events section;
+     this tab picks it up on its own. With nothing recent, the tab stays hidden. */
   var upd = document.querySelector('[data-updates]');
   if (upd) {
     var updList = upd.querySelector('[data-updates-list]');
@@ -147,13 +149,17 @@
       var dateEl = card.querySelector('.text-sm.text-secondary');
       var kindEl = card.querySelector('.rounded-full');
       var titleEl = card.querySelector('h3');
-      var d = dateEl ? new Date(dateEl.textContent.trim()) : null;
+      var d = dateEl ? new Date(dateEl.getAttribute('data-date') || dateEl.textContent.trim()) : null;
       return {
         date: d && !isNaN(d) ? d : null,
         kind: kindEl ? kindEl.textContent.trim() : '',
         title: titleEl ? titleEl.textContent.trim() : ''
       };
-    }).filter(function (it) { return it.title; });
+    });
+    var cutoff = new Date();
+    cutoff.setHours(0, 0, 0, 0);
+    cutoff.setMonth(cutoff.getMonth() - 1);
+    items = items.filter(function (it) { return it.title && it.date && it.date >= cutoff; });
     items.sort(function (a, b) { return (b.date || 0) - (a.date || 0); });
     items.slice(0, 5).forEach(function (it) {
       var li = document.createElement('li');
@@ -165,7 +171,7 @@
       if (it.date) {
         var b = document.createElement('b'); b.textContent = it.date.getDate();
         var sm = document.createElement('small');
-        sm.textContent = it.date.toLocaleString('en', { month: 'short' }) + ' ' + String(it.date.getFullYear()).slice(2);
+        sm.textContent = it.date.toLocaleString(document.documentElement.lang || 'en', { month: 'short' }) + ' ' + String(it.date.getFullYear()).slice(2);
         cal.appendChild(b); cal.appendChild(sm);
       }
       var body = document.createElement('span');
@@ -214,7 +220,7 @@
      Project detail pages (project-1..5) are shown on their own, in place of the page. */
   var pages = document.querySelectorAll('[data-page]');
   if (pages.length) {
-    var isDetail = function (p) { return /^project-\d+$/.test(p.getAttribute('data-page')); };
+    var isDetail = function (p) { return /^(project|event)-[\w-]+$/.test(p.getAttribute('data-page')); };
     var mainPages = Array.prototype.filter.call(pages, function (p) { return !isDetail(p); });
     var navLinks = document.querySelectorAll('#root > nav a[href^="#"]');
     var detailOpen = false;
@@ -242,13 +248,13 @@
 
       if (showDetail) {
         detailOpen = true;
-        setActive('projects');
+        setActive(/^event-/.test(key) ? 'news-events' : 'projects');
         window.scrollTo({ top: 0, behavior: 'instant' });
         return;
       }
       var target = document.getElementById(key);
       if (detailOpen || !target) {
-        // Coming back from a project page (or unknown link): jump without animating.
+        // Coming back from a project or event page (or unknown link): jump without animating.
         detailOpen = false;
         if (target) target.scrollIntoView({ behavior: 'instant' });
         else window.scrollTo({ top: 0, behavior: 'instant' });

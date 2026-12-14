@@ -76,9 +76,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 #root > nav [data-mobile-panel] a.is-active { color: var(--brand); border-color: var(--brand); background: var(--panel); }
 
 /* "What's new" tab in the top bar – filled by js/site.js from the News & Events cards */
-.updates { position: relative; flex-shrink: 0; margin-left: auto; margin-right: 12px; }
+.updates { position: relative; flex-shrink: 0; margin: 0; }
 .updates[hidden] { display: none; }
-@media (min-width: 1180px) { .updates { margin-left: 20px; margin-right: 0; } }
+@media (min-width: 768px) { .updates-panel { right: auto; left: 0; } }
 .updates-tab {
   display: inline-flex; align-items: center; gap: .55rem;
   font: 700 14.5px/1.2 var(--font-body); color: var(--ink);
@@ -475,3 +475,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 #projects .proj-sub-list h4 { font-size: 16px; font-weight: 600; margin: 0 0 4px; color: var(--ink); }
 #projects .proj-sub-list p { font-size: 14px; margin: 0; color: var(--muted, #555); line-height: 1.5; }
 #projects .proj-sub-list .prod-actions { padding-top: 10px; margin-top: 0; }
+
+/* Language switch button in the top bar */
+.lang-btn { display:inline-flex; align-items:center; margin:0; padding:6px 14px; border:1.5px solid var(--color-primary); border-radius:999px; color:var(--color-primary); background:#fff; font-size:14px; font-weight:600; line-height:1.2; white-space:nowrap; text-decoration:none; transition:background-color .2s, color .2s; }
+.lang-btn:hover, .lang-btn:focus-visible { background:var(--color-primary); color:#fff; }
+
+/* Top bar: logo on the left, every button grouped tightly on the right */
+#root > nav .h-16 { justify-content: flex-start; gap: 8px; }
+#root > nav .h-16 > :first-child { margin-right: auto; }
+#root > nav .ml-10.space-x-8 { margin-left: 0; gap: 2px; }
+#root > nav .ml-10.space-x-8 > * { margin: 0 !important; }

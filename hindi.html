@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="hi"><head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="logo.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPRING - उद्योगों और शासन के लिए सुरक्षा एवं निजता</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap">
+    <link rel="stylesheet" href="css/style.css?v=20261214d">
+    <link rel="stylesheet" href="css/theme.css?v=20261214g">
+      <style>
+      /* ---------- People page ---------- */
+      .pp { --pp-primary:#1e40af; --pp-accent:#06b6d4; --pp-ink:#1f2937; --pp-muted:#4b5563; --pp-line:#e5e7eb; --pp-soft:#eff6ff; background:#f8fafc; color:var(--pp-ink); }
+      .pp-wrap { max-width:1200px; margin:0 auto; padding:0 16px; }
+      @media (min-width:640px){ .pp-wrap { padding:0 24px; } }
+
+      .pp-hero { background:linear-gradient(135deg,#1e3a8a 0%,#1e40af 55%,#0e7490 100%); color:#fff; padding:56px 0 48px; }
+      .pp-eyebrow { font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:#a5f3fc; font-weight:600; margin:0 0 10px; }
+      .pp-hero h1 { font-size:clamp(30px,5vw,44px); font-weight:700; line-height:1.15; margin:0 0 12px; }
+      .pp-hero p.pp-lede { font-size:17px; line-height:1.6; color:#dbeafe; max-width:640px; margin:0; }
+      .pp-jump { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+      .pp-jump a { display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); color:#fff; font-size:14px; font-weight:500; text-decoration:none; transition:background .15s; }
+      .pp-jump a:hover { background:rgba(255,255,255,.22); }
+      .pp-jump span { background:#fff; color:var(--pp-primary); border-radius:999px; font-size:12px; font-weight:700; min-width:22px; padding:1px 7px; text-align:center; }
+
+      .pp-section { padding:48px 0 8px; scroll-margin-top:72px; }
+      .pp-section:last-of-type { padding-bottom:64px; }
+      .pp-head { display:flex; align-items:baseline; gap:12px; margin-bottom:20px; }
+      .pp-head h2 { font-size:24px; font-weight:700; margin:0; }
+      .pp-head .pp-count { font-size:14px; color:var(--pp-muted); }
+      .pp-head::after { content:""; flex:1; height:1px; background:var(--pp-line); align-self:center; }
+
+      /* PI */
+      .pp-pi { display:grid; grid-template-columns:220px 1fr; gap:32px; align-items:center; background:#fff; border:1px solid var(--pp-line); border-radius:20px; padding:28px; box-shadow:0 1px 2px rgba(0,0,0,.04); }
+      .pp-pi .pp-photo { width:220px; height:220px; border-radius:16px; }
+      .pp-pi h3 { font-size:26px; font-weight:700; margin:0 0 4px; }
+      .pp-pi .pp-role { font-size:16px; }
+      .pp-pi .pp-actions { margin-top:16px; }
+      @media (max-width:700px){ .pp-pi { grid-template-columns:1fr; text-align:center; padding:24px; } .pp-pi .pp-photo { margin:0 auto; width:180px; height:180px; } .pp-pi .pp-tags, .pp-pi .pp-actions { justify-content:center; } }
+
+      /* Member cards */
+      .pp-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr)); gap:20px; }
+      .pp-card { display:flex; flex-direction:column; background:#fff; border:1px solid var(--pp-line); border-radius:16px; overflow:hidden; transition:transform .2s, box-shadow .2s, border-color .2s; }
+      .pp-card:hover { transform:translateY(-3px); box-shadow:0 12px 24px -12px rgba(30,64,175,.25); border-color:#bfdbfe; }
+      .pp-card .pp-photo { width:100%; aspect-ratio:1/1; border-radius:0; }
+      .pp-card-body { display:flex; flex-direction:column; gap:10px; padding:18px; flex:1; }
+      .pp-card h3 { font-size:18px; font-weight:600; margin:0; line-height:1.3; }
+      .pp-card .pp-actions { margin-top:auto; padding-top:6px; }
+
+      /* Alumni */
+      .pp-alumni { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:16px; }
+      .pp-alum { display:flex; gap:16px; align-items:flex-start; background:#fff; border:1px solid var(--pp-line); border-radius:14px; padding:16px; }
+      .pp-alum .pp-photo { width:72px; height:72px; border-radius:50%; flex-shrink:0; font-size:22px; }
+      .pp-alum h3 { font-size:16px; font-weight:600; margin:0 0 2px; }
+      .pp-alum .pp-topic { font-size:13px; color:var(--pp-muted); margin:6px 0 8px; line-height:1.45; }
+      .pp-alum-body { min-width:0; flex:1; }
+      .pp-alum .pp-label { font-weight:600; color:var(--pp-ink); }
+
+      /* Shared bits */
+      .pp-photo { display:block; object-fit:cover; object-position:center top; background:linear-gradient(135deg,#dbeafe,#cffafe); }
+      .pp-initials { display:flex; align-items:center; justify-content:center; color:var(--pp-primary); font-weight:700; font-size:48px; letter-spacing:.02em; }
+      .pp-role { display:inline-block; color:var(--pp-primary); font-weight:600; font-size:14px; }
+      .pp-tags { display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none; }
+      .pp-tags li { font-size:12px; font-weight:500; color:#075985; background:#ecfeff; border:1px solid #cffafe; padding:3px 9px; border-radius:999px; }
+      .pp-pi .pp-tags { margin:16px 0 20px; }
+      .pp-pi .pp-tags li { font-size:13px; padding:4px 12px; }
+      .pp-actions { display:flex; flex-wrap:wrap; gap:8px; }
+      .pp-btn { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:500; padding:7px 12px; border-radius:8px; border:1px solid var(--pp-line); color:var(--pp-ink); text-decoration:none; transition:all .15s; max-width:100%; }
+      .pp-btn:hover { border-color:var(--pp-primary); color:var(--pp-primary); background:var(--pp-soft); }
+      .pp-btn.pp-primary { background:var(--pp-primary); border-color:var(--pp-primary); color:#fff; }
+      .pp-btn.pp-primary:hover { background:#1e3a8a; color:#fff; }
+      .pp-btn svg { width:15px; height:15px; flex-shrink:0; }
+      .pp-icon { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:8px; border:1px solid var(--pp-line); color:var(--pp-muted); transition:all .15s; }
+      .pp-icon:hover { color:var(--pp-primary); border-color:var(--pp-primary); background:var(--pp-soft); }
+      .pp-icon svg { width:15px; height:15px; }
+      .pp-pronouns { font-size:13px; font-weight:400; color:var(--pp-muted); margin-left:4px; white-space:nowrap; }
+      .pp-pi .pp-pronouns { font-size:15px; }
+      .pp a:focus-visible { outline:2px solid var(--pp-accent); outline-offset:2px; }
+      .pp-btn { overflow-wrap:anywhere; }
+      @media (max-width:560px){ .pp-hero { padding:40px 0 36px; } .pp-card .pp-photo { aspect-ratio:4/3; } .pp-alumni { grid-template-columns:1fr; } .pp-section { padding-top:36px; } }
+    </style>
+    <script>
+      /* Replace a photo that fails to load with the person's initials. */
+      function ppFallback(img) {
+        var name = (img.getAttribute('alt') || '').replace(/^(Prof|Dr|Mr|Ms|Mrs)\.?\s+/i, '');
+        var parts = name.split(/\s+/).filter(Boolean);
+        var initials = parts.length ? (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase() : '?';
+        var div = document.createElement('div');
+        div.className = img.className + ' pp-initials';
+        div.setAttribute('role', 'img');
+        div.setAttribute('aria-label', img.getAttribute('alt') || '');
+        div.textContent = initials;
+        img.replaceWith(div);
+      }
+    </script>
+      <style>
+      [data-page][hidden] { display:none !important; }
+      html { scroll-behavior:smooth; }
+      [data-page] { scroll-margin-top:64px; }
+      #root > nav a.is-active { color:var(--color-primary); border-color:var(--color-primary); }
+    </style>
+  </head>
+  <body>
+    <div id="root"><nav class="w-full bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50"><div class="w-full mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-16"><div class="flex-shrink-0 flex items-center"><a href="#home" class="flex items-center space-x-3 cursor-pointer"><div class="w-15 h-15  rounded-lg flex items-center justify-center"><img alt="SPRING लैब लोगो" src="assets/logo-CkBwuu7x.png"></div><div><p class="text-xl font-semibold text-dark brand-name">SPrInG Labs</p><p class="text-xs text-secondary hidden sm:block">उद्योगों और शासन के लिए सुरक्षा एवं निजता</p></div></a></div><div class="updates" data-updates hidden><button type="button" class="updates-tab" aria-expanded="false" aria-controls="updates-panel"><span class="updates-dot" aria-hidden="true"></span>नया क्या है<span class="updates-count" data-updates-count></span></button><div class="updates-panel" id="updates-panel" role="region" aria-labelledby="updates-title" hidden><div class="updates-head"><h2 id="updates-title">SPrInG Labs में नया क्या है</h2><span>नवीनतम पहले</span></div><ul class="updates-list" data-updates-list></ul><a class="updates-all" href="#news-events">सभी समाचार एवं कार्यक्रम →</a></div></div><div class="hidden md:block"><div class="ml-10 flex items-baseline space-x-8"><div class="relative"><a class="text-dark hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:bg-accent/10 border-b-2 border-transparent hover:border-primary" href="#home">मुखपृष्ठ </a></div><div class="relative"><a class="text-dark hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:bg-accent/10 border-b-2 border-transparent hover:border-primary" href="#people">लोग</a></div><div class="relative"><a class="text-dark hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:bg-accent/10 border-b-2 border-transparent hover:border-primary" href="#projects">परियोजनाएँ </a></div><div class="relative"><a class="text-dark hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:bg-accent/10 border-b-2 border-transparent hover:border-primary" href="#publications">प्रकाशन</a></div><div class="relative"><a class="text-dark hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:bg-accent/10 border-b-2 border-transparent hover:border-primary" href="#news-events">समाचार एवं कार्यक्रम </a></div></div></div><a class="lang-btn" href="index.html" lang="en" hreflang="en">English Version</a><div class="md:hidden"><button class="inline-flex items-center justify-center p-2 rounded-md text-dark hover:text-primary hover:bg-accent/10 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary transition-colors duration-200" data-mobile-toggle="" aria-label="मेनू खोलें/बंद करें"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu block h-6 w-6 animate-rotateIn" aria-hidden="true" data-icon-open=""><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x block h-6 w-6 animate-rotateIn hidden" aria-hidden="true" data-icon-close=""><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></div><div class="md:hidden transition-all duration-300 ease-in-out overflow-hidden max-h-0 opacity-0" data-mobile-panel=""><div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t border-gray-200 shadow-inner"><div class="transition-all duration-300 ease-out" style="animation-delay: 0ms;"><a class="text-dark hover:text-primary block px-3 py-3 rounded-md text-base font-medium transition-all duration-200 hover:bg-accent/10 border-l-4 border-transparent hover:border-primary transform transition-all duration-300 -translate-x-4 opacity-0" href="#home">मुखपृष्ठ </a></div><div class="transition-all duration-300 ease-out" style="animation-delay: 0ms;"><a class="text-dark hover:text-primary block px-3 py-3 rounded-md text-base font-medium transition-all duration-200 hover:bg-accent/10 border-l-4 border-transparent hover:border-primary transform transition-all duration-300 -translate-x-4 opacity-0" href="#people">लोग</a></div><div class="transition-all duration-300 ease-out" style="animation-delay: 0ms;"><a class="text-dark hover:text-primary block px-3 py-3 rounded-md text-base font-medium transition-all duration-200 hover:bg-accent/10 border-l-4 border-transparent hover:border-primary transform transition-all duration-300 -translate-x-4 opacity-0" href="#projects">परियोजनाएँ </a></div><div class="transition-all duration-300 ease-out" style="animation-delay: 0ms;"><a class="text-dark hover:text-primary block px-3 py-3 rounded-md text-base font-medium transition-all duration-200 hover:bg-accent/10 border-l-4 border-transparent hover:border-primary transform transition-all duration-300 -translate-x-4 opacity-0" href="#publications">प्रकाशन</a></div><div class="transition-all duration-300 ease-out" style="animation-delay: 0ms;"><a class="text-dark hover:text-primary block px-3 py-3 rounded-md text-base font-medium transition-all duration-200 hover:bg-accent/10 border-l-4 border-transparent hover:border-primary transform transition-all duration-300 -translate-x-4 opacity-0" href="#news-events">समाचार एवं कार्यक्रम </a></div></div></div></div></nav>
+<div data-page="home" id="home"><section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h2 class="hero-goal">लक्ष्य</h2>
+      <p class="hero-lede"><strong>SPrInG Labs</strong> के शोधकर्ता वित्त और शासन से जुड़ी समस्याओं के समाधान के लिए तकनीकी हस्तक्षेप खोजने पर काम करते हैं, विशेष रूप से ग्रामीण और जनजातीय अर्थव्यवस्थाओं के उत्थान के लिए।</p>
+    </div>
+    <div class="hero-art"><div class="hero-logo"><img src="assets/logo-CkBwuu7x.png" alt="SPrInG Labs लोगो"></div></div>
+  </div>
+</section></div>
+
+<div data-page="people" id="people"><main class="pp">
+  <header class="pp-hero">
+    <div class="pp-wrap">
+      <p class="pp-eyebrow">टीम</p>
+      <h2>सदस्य</h2>
+    </div>
+  </header>
+
+  <div class="pp-wrap">
+
+    <!-- ============ Head ============ -->
+    <section class="pp-section" id="pi">
+      <div class="pp-head"><h2>प्रमुख</h2></div>
+      <article class="pp-pi">
+        <img class="pp-photo" src="people/SouradyutiP.jpg" alt="सौरद्युति पॉल" onerror="ppFallback(this)">
+        <div>
+          <h3>सौरद्युति पॉल, पीएच.डी. <span class="pp-pronouns">He/Him</span></h3>
+          <div class="pp-actions">
+            <a class="pp-icon" href="https://souradyutip.github.io/" target="_blank" rel="noopener noreferrer" title="मुखपृष्ठ" aria-label="सौरद्युति पॉल का मुखपृष्ठ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            <a class="pp-icon" href="https://www.linkedin.com/in/souradyuti-paul-phd-1052524/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn पर सौरद्युति पॉल"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ Postdoc ============ -->
+    <section class="pp-section" id="postdoc">
+      <div class="pp-head"><h2>पोस्टडॉक्टरल शोधकर्ता</h2><span class="pp-count">1 सदस्य</span></div>
+      <div class="pp-grid">
+
+        <article class="pp-card">
+          <div class="pp-photo pp-initials" role="img" aria-label="कोकिला जायसवाल">KJ</div>
+          <div class="pp-card-body">
+            <div><h3>कोकिला जायसवाल, पीएच.डी. <span class="pp-pronouns">She/Her</span></h3></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ PhD Students ============ -->
+    <section class="pp-section" id="phd">
+      <div class="pp-head"><h2>पीएच.डी. शोधार्थी</h2><span class="pp-count">2 सदस्य</span></div>
+      <div class="pp-grid">
+
+        <article class="pp-card">
+          <img class="pp-photo" src="people/AbuT.jpeg" alt="अबू तल्हा" loading="lazy" onerror="ppFallback(this)">
+          <div class="pp-card-body">
+            <div><h3>अबू तल्हा <span class="pp-pronouns">He/Him</span></h3></div>
+            <div class="pp-actions">
+              <a class="pp-icon" href="https://sites.google.com/view/talhaiiserb/home" target="_blank" rel="noopener noreferrer" title="निजी वेबसाइट" aria-label="अबू तल्हा की वेबसाइट"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pp-card">
+          <img class="pp-photo" src="people/VijayST.jpeg" alt="विजय शंकर तिवारी" loading="lazy" onerror="ppFallback(this)">
+          <div class="pp-card-body">
+            <div><h3>विजय शंकर तिवारी <span class="pp-pronouns">He/Him</span></h3></div>
+            <div class="pp-actions">
+              <a class="pp-icon" href="https://www.linkedin.com/in/vijay-shankar-tiwari-5637b1337/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn पर विजय शंकर तिवारी"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ MTech Students ============ -->
+    <section class="pp-section" id="mtech">
+      <div class="pp-head"><h2>एम.टेक. शोधार्थी</h2><span class="pp-count">2 सदस्य</span></div>
+      <div class="pp-grid">
+
+        <article class="pp-card">
+          <div class="pp-photo pp-initials" role="img" aria-label="सुधांशु जैन">SJ</div>
+          <div class="pp-card-body">
+            <div><h3>सुधांशु जैन <span class="pp-pronouns">He/Him</span></h3></div>
+          </div>
+        </article>
+
+        <article class="pp-card">
+          <div class="pp-photo pp-initials" role="img" aria-label="आयुष पाल">AP</div>
+          <div class="pp-card-body">
+            <div><h3>आयुष पाल <span class="pp-pronouns">He/Him</span></h3></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ Research Staff ============ -->
+    <section class="pp-section" id="staff">
+      <div class="pp-head"><h2>शोध कर्मचारी</h2><span class="pp-count">4 सदस्य</span></div>
+      <div class="pp-grid">
+
+        <article class="pp-card">
+          <img class="pp-photo" src="people/RenuB.jpeg" alt="रेणु बख्शी" loading="lazy" onerror="ppFallback(this)">
+          <div class="pp-card-body">
+            <div><h3>रेणु बख्शी <span class="pp-pronouns">She/Her</span></h3></div>
+            <div class="pp-actions">
+              <a class="pp-icon" href="https://www.linkedin.com/in/renu-bakshi/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn पर रेणु बख्शी"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pp-card">
+          <img class="pp-photo" src="people/RohanMW.jpg" alt="रोहन मधुकर वासनिक" loading="lazy" onerror="ppFallback(this)">
+          <div class="pp-card-body">
+            <div><h3>रोहन मधुकर वासनिक <span class="pp-pronouns">He/Him</span></h3></div>
+          </div>
+        </article>
+
+        <article class="pp-card">
+          <div class="pp-photo pp-initials" role="img" aria-label="श्वेतांक राज">SR</div>
+          <div class="pp-card-body">
+            <div><h3>श्वेतांक राज <span class="pp-pronouns">He/Him</span></h3></div>
+          </div>
+        </article>
+
+        <article class="pp-card">
+          <img class="pp-photo" src="people/ArupKP.jpeg" alt="अरूप कुमार पॉल" loading="lazy" onerror="ppFallback(this)">
+          <div class="pp-card-body">
+            <div><h3>अरूप कुमार पॉल <span class="pp-pronouns">He/Him</span></h3></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ Past Members ============ -->
+    <section class="pp-section" id="alumni">
+      <div class="pp-head"><h2>पूर्व सदस्य</h2><span class="pp-count">6 सदस्य</span></div>
+      <div class="pp-alumni">
+
+        <article class="pp-alum">
+          <img class="pp-photo" src="people/GoutamH.jpeg" alt="गौतम हालदार" loading="lazy" onerror="ppFallback(this)">
+          <div class="pp-alum-body">
+            <h3>गौतम हालदार <span class="pp-pronouns">He/Him</span></h3>
+          </div>
+        </article>
+
+        <article class="pp-alum">
+          <img class="pp-photo" src="people/PrakharG.jpeg" style="object-position:center 42%" alt="प्रखर गर्ग" loading="lazy" onerror="ppFallback(this)">
+          <div class="pp-alum-body">
+            <h3>प्रखर गर्ग <span class="pp-pronouns">He/Him</span></h3>
+          </div>
+        </article>
+
+        <article class="pp-alum">
+          <img class="pp-photo" src="https://media.licdn.com/dms/image/v2/D4D03AQF4_JYTofX2GA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1720455874897?e=1764201600&amp;v=beta&amp;t=P_i9aOwP8jFPy8IjjAWJrMJ2VDfoseFQECjmIwXdsUk" alt="भक्ति धोराजिया" loading="lazy" onerror="ppFallback(this)">
+          <div class="pp-alum-body">
+            <h3>भक्ति धोराजिया <span class="pp-pronouns">She/Her</span></h3>
+            <div class="pp-actions">
+              <a class="pp-icon" href="https://www.linkedin.com/in/bhakti-dhorajiya-291216201/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn पर भक्ति धोराजिया"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pp-alum">
+          <img class="pp-photo" src="https://media.licdn.com/dms/image/v2/D4D03AQHzspQPs6FoaA/profile-displayphoto-scale_400_400/B4DZqltwbhIMAg-/0/1763716828811?e=1765411200&amp;v=beta&amp;t=gzEdsY47WLcyzv-d599ZqbrO-EnZSDMwKYpW2ZgoKuo" alt="अभिषेक नियोगी" loading="lazy" onerror="ppFallback(this)">
+          <div class="pp-alum-body">
+            <h3>अभिषेक नियोगी <span class="pp-pronouns">He/Him</span></h3>
+            <div class="pp-actions">
+              <a class="pp-icon" href="https://www.linkedin.com/in/abhishek-neogi-472783228/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn पर अभिषेक नियोगी"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pp-alum">
+          <img class="pp-photo" src="people/RishabhKD.jpeg" alt="ऋषभ कुमार देवांगन" loading="lazy" onerror="ppFallback(this)">
+          <div class="pp-alum-body">
+            <h3>ऋषभ कुमार देवांगन <span class="pp-pronouns">He/Him</span></h3>
+            <div class="pp-actions">
+              <a class="pp-icon" href="https://medium.com/@rishabhkumar-rk" target="_blank" rel="noopener noreferrer" title="Medium ब्लॉग" aria-label="Medium पर ऋषभ कुमार देवांगन"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pp-alum">
+          <img class="pp-photo" src="people/DevanshS.jpeg" alt="देवांश श्रीवास्तव" loading="lazy" onerror="ppFallback(this)">
+          <div class="pp-alum-body">
+            <h3>देवांश श्रीवास्तव <span class="pp-pronouns">He/Him</span></h3>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </div>
+</main>
+</div>
+
+<div data-page="projects" id="projects"><section class="w-full bg-white py-12 lg:py-16"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="sec-head"><p class="sec-eyebrow">अनुसंधान</p><h2>शोध परियोजनाएँ</h2></div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8" data-project-grid=""><div class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 group h-full flex flex-col"><div class="w-full h-48 bg-gray-200 rounded-t-lg overflow-hidden"><img alt="पीयर-टू-पीयर (P2P) सौर ऊर्जा व्यापार प्लेटफ़ॉर्म" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="projects/solarEnergyTrading/set1.jpg"></div><div class="p-6 flex-1 flex flex-col"><div class="flex items-center justify-between mb-4"><div class="flex items-center gap-2"><span class="text-xs font-medium px-3 py-1 rounded-full border bg-green-100 text-green-800 border-green-200">जारी</span><span class="text-xs font-medium px-3 py-1 rounded-full bg-red-100 text-red-800">सुरक्षा</span></div><span class="text-sm text-secondary font-medium">(2022 - 2027)</span></div><h3 class="text-xl font-semibold text-dark mb-3 leading-tight group-hover:text-primary transition-colors duration-200">पीयर-टू-पीयर (P2P) सौर ऊर्जा व्यापार प्लेटफ़ॉर्म</h3><div class="space-y-2 text-sm text-secondary mt-auto"><div class="flex justify-between"><span class="font-medium">वित्तपोषक एजेंसी:</span><span class="text-right max-w-[60%]">C3iHub (आईआईटी कानपुर)</span></div></div><div class="prod-actions"><button type="button" class="prod-btn" aria-expanded="false" aria-controls="p2p-solar-desc" data-toggle-panel><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>विवरण</button><a class="prod-btn" href="Patents.pdf" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>पेटेंट</a></div><div class="prod-panel" id="p2p-solar-desc" hidden>शीघ्र उपलब्ध।</div><a href="#project-1" class="mt-4 pt-4 border-t border-gray-100 cursor-pointer inline-block"><span class="text-primary font-medium text-sm group-hover:underline">परियोजना विवरण देखें →</span></a></div></div><div class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 group h-full flex flex-col"><div class="w-full h-48 bg-gray-200 rounded-t-lg overflow-hidden"><img alt="कलाकृति व्यापार प्लेटफ़ॉर्म" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="projects/artworkTradingPlatform/atp1.jpg"></div><div class="p-6 flex-1 flex flex-col"><div class="flex items-center justify-between mb-4"><div class="flex items-center gap-2"><span class="text-xs font-medium px-3 py-1 rounded-full border bg-green-100 text-green-800 border-green-200">जारी</span><span class="text-xs font-medium px-3 py-1 rounded-full bg-red-100 text-red-800">सुरक्षा</span></div><span class="text-sm text-secondary font-medium">(2023 - 2027)</span></div><h3 class="text-xl font-semibold text-dark mb-3 leading-tight group-hover:text-primary transition-colors duration-200">कलाकृति व्यापार प्लेटफ़ॉर्म</h3><div class="space-y-2 text-sm text-secondary mt-auto"><div class="flex justify-between"><span class="font-medium">वित्तपोषक एजेंसी:</span><span class="text-right max-w-[60%]">IBITF और SAPIO Analytics</span></div></div></div></div><div class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 group h-full flex flex-col"><div class="w-full h-48 bg-gray-200 rounded-t-lg overflow-hidden"><img alt="छत्तीसगढ़ के उत्पादों के लिए जीआई-टैग का कार्यान्वयन" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="projects/giTags/gi1.jpg"></div><div class="p-6 flex-1 flex flex-col"><div class="flex items-center justify-between mb-4"><div class="flex items-center gap-2"><span class="text-xs font-medium px-3 py-1 rounded-full border bg-green-100 text-green-800 border-green-200">जारी</span><span class="text-xs font-medium px-3 py-1 rounded-full bg-red-100 text-red-800">सुरक्षा</span></div><span class="text-sm text-secondary font-medium">(2023 - 2027)</span></div><h3 class="text-xl font-semibold text-dark mb-3 leading-tight group-hover:text-primary transition-colors duration-200">छत्तीसगढ़ के उत्पादों के लिए जीआई-टैग का कार्यान्वयन</h3><div class="space-y-2 text-sm text-secondary mt-auto"><div class="flex justify-between"><span class="font-medium">वित्तपोषक एजेंसी:</span><span class="text-right max-w-[60%]">IBITF</span></div></div></div></div><div class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 group h-full flex flex-col"><div class="w-full h-48 bg-gray-200 rounded-t-lg overflow-hidden"><img alt="फिनटेक सुरक्षा और अनुप्रयोग" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="projects/fintechSecurity/fs1.jpg"></div><div class="p-6 flex-1 flex flex-col"><div class="flex items-center justify-between mb-4"><div class="flex items-center gap-2"><span class="text-xs font-medium px-3 py-1 rounded-full border bg-green-100 text-green-800 border-green-200">जारी</span><span class="text-xs font-medium px-3 py-1 rounded-full bg-red-100 text-red-800">सुरक्षा</span></div><span class="text-sm text-secondary font-medium">(2024 - 2029)</span></div><h3 class="text-xl font-semibold text-dark mb-3 leading-tight group-hover:text-primary transition-colors duration-200">फिनटेक सुरक्षा और अनुप्रयोग</h3><div class="space-y-2 text-sm text-secondary mt-auto"><div class="flex justify-between"><span class="font-medium">वित्तपोषक एजेंसी:</span><span class="text-right max-w-[60%]">MeitY (इलेक्ट्रॉनिकी और सूचना प्रौद्योगिकी मंत्रालय)</span></div></div><div class="proj-sub"><p class="proj-sub-title">उत्पाद</p><ul class="proj-sub-list"><li><h4>ऑनलाइन अतिथि गृह प्रबंधन प्रणाली</h4><p>अतिथि गृह की बुकिंग और संचालन के प्रबंधन हेतु एक ऑनलाइन प्रणाली, जिसमें ऑनलाइन भुगतान की सुविधा एकीकृत है।</p></li><li><h4>ई-प्रोक्योरा</h4><p>जनशक्ति भर्ती के लिए एक वेब पोर्टल।</p></li><li><h4>मेस प्रबंधन प्रणाली</h4><p>मेस संचालन के प्रबंधन हेतु एक प्रणाली, जिसमें ऑनलाइन भुगतान की सुविधा एकीकृत है।</p></li></ul></div></div></div><div class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 group h-full flex flex-col"><div class="w-full h-48 bg-gray-200 rounded-t-lg overflow-hidden"><img alt="छत्तीसगढ़ प्रशासन के लिए विविध ई-गवर्नेंस एवं सुरक्षा समाधान" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="projects/egovSecuritySolCG/egssc.jpg"></div><div class="p-6 flex-1 flex flex-col"><div class="flex items-center justify-between mb-4"><div class="flex items-center gap-2"><span class="text-xs font-medium px-3 py-1 rounded-full border bg-green-100 text-green-800 border-green-200">जारी</span><span class="text-xs font-medium px-3 py-1 rounded-full bg-red-100 text-red-800">सुरक्षा</span></div><span class="text-sm text-secondary font-medium">(2024 से आगे)</span></div><h3 class="text-xl font-semibold text-dark mb-3 leading-tight group-hover:text-primary transition-colors duration-200">छत्तीसगढ़ प्रशासन के लिए विविध ई-गवर्नेंस एवं सुरक्षा समाधान</h3><div class="space-y-2 text-sm text-secondary mt-auto"><div class="flex justify-between"><span class="font-medium">वित्तपोषक एजेंसी:</span><span class="text-right max-w-[60%]">विभिन्न सरकारी एजेंसियाँ</span></div></div><div class="proj-sub"><p class="proj-sub-title">उत्पाद</p><ul class="proj-sub-list"><li><h4>सशक्त</h4><p>छत्तीसगढ़ पुलिस के लिए विकसित वाहन चोरी-रोधी एप्लिकेशन।</p><div class="prod-actions"><a class="prod-btn" href="cgPoliceCert.pdf" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>प्रशंसा पत्र</a></div></li><li><h4>कक्षाओं के लिए लाइव बहुभाषी अनुवादक</h4><p>कक्षा शिक्षण का अनेक भाषाओं में लाइव अनुवाद, ताकि विद्यार्थी अपनी पसंदीदा भाषा में व्याख्यान समझ सकें।</p></li><li><h4>विद्यार्थी प्रवेश-निकास प्रबंधन प्रणाली</h4><p>विद्यार्थियों के प्रवेश और निकास को दर्ज करने और प्रबंधित करने की प्रणाली।</p></li></ul></div></div></div></div></div></section></div>
+
+<div data-page="publications" id="publications"><section class="w-full bg-white py-16 lg:py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="sec-head"><p class="sec-eyebrow">शोध परिणाम</p><h2>प्रकाशन</h2></div>
+      <div class="space-y-8" data-pub-list>
+        <div data-year-group>
+          <h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">2025</h2>
+          <div class="space-y-4">
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Solar Energy Trading: A Case Study at IIT Bhilai</h3>
+            <p class="text-secondary mb-2"><span class="font-semibold text-dark">Souradyuti Paul</span> and Devansh Shrivastava</p>
+            <p class="text-sm text-secondary">ISEA Annual Magazine Infosec Depot 2025</p>
+            <a href="https://drive.google.com/file/d/1ZDOw1uOn5J0T2qTFBghtXRJuku0jtar2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center text-primary font-medium text-sm hover:text-primary/80 transition-colors duration-200">प्रकाशन देखें<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-4 h-4 ml-1"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"></path></svg></a>
+          </article>
+          </div>
+        </div>
+        <div data-year-group>
+          <h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">2024</h2>
+          <div class="space-y-4">
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Towards a Mobility cum-Battery Aware Dynamic UAV Deployment for Uninterrupted Connectivity</h3>
+            <p class="text-secondary mb-2">Kolichala Rajashekar, Subhajit Sidhanta, <span class="font-semibold text-dark">Souradyuti Paul</span></p>
+            <p class="text-sm text-secondary">NOMS 2024</p>
+            <a href="https://doi.org/10.1007/978-3-031-63992-0_5" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center text-primary font-medium text-sm hover:text-primary/80 transition-colors duration-200">DOI: 978-3-031-63992-0_5<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-4 h-4 ml-1"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"></path></svg></a>
+          </article>
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Reinforcement Learning for Real-Time Federated Learning for Resource Constrained Edge Cluster</h3>
+            <p class="text-secondary mb-2">Kolichala Rajashekar, <span class="font-semibold text-dark">Souradyuti Paul</span>, Sushanta Karmakar, Subhajit Sidhanta</p>
+            <p class="text-sm text-secondary">Journal of Network and Systems Management, vol. 32, no. 94</p>
+            <a href="https://doi.org/10.1007/s10922-024-09857-1" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center text-primary font-medium text-sm hover:text-primary/80 transition-colors duration-200">DOI: s10922-024-09857-1<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-4 h-4 ml-1"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"></path></svg></a>
+          </article>
+          </div>
+        </div>
+        <div data-year-group>
+          <h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">2023</h2>
+          <div class="space-y-4">
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Blockchain-based E-voting: A Status Update</h3>
+            <p class="text-secondary mb-2">Arti Dhiman, <span class="font-semibold text-dark">Souradyuti Paul</span></p>
+            <p class="text-sm text-secondary">India Internet Governance Forum 2023 (IIGF 2023)</p>
+            <a href="https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1982217" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center text-primary font-medium text-sm hover:text-primary/80 transition-colors duration-200">प्रकाशन देखें<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-4 h-4 ml-1"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"></path></svg></a>
+          </article>
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Topology-Aware Cluster Configuration for Real-time Multi-access Edge Computing</h3>
+            <p class="text-secondary mb-2">Kolichala Rajashekar, Sushanta Karmakar, <span class="font-semibold text-dark">Souradyuti Paul</span>, and Subhajit Sidhanta</p>
+            <p class="text-sm text-secondary">24th International Conference on Distributed Computing and Networking (ICDCN 2023)</p>
+            <a href="https://doi.org/10.1145/3571306.3571417" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center text-primary font-medium text-sm hover:text-primary/80 transition-colors duration-200">DOI: 3571306.3571417<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-4 h-4 ml-1"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"></path></svg></a>
+          </article>
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Minimizing Data Retrieval Delay in Edge Computing</h3>
+            <p class="text-secondary mb-2">Kolichala Rajashekar, <span class="font-semibold text-dark">Souradyuti Paul</span>, Sushanta Karmakar, Subhajit Sidhanta</p>
+            <p class="text-sm text-secondary">MobiQuitous 2023</p>
+            <a href="https://doi.org/10.1007/978-3-031-63992-0_5" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center text-primary font-medium text-sm hover:text-primary/80 transition-colors duration-200">DOI: 978-3-031-63992-0_5<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-4 h-4 ml-1"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"></path></svg></a>
+          </article>
+          </div>
+        </div>
+        <div data-year-group>
+          <h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">2022</h2>
+          <div class="space-y-4">
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Topology Aware Cluster Configuration for Minimizing Communication Delay in Edge Computing</h3>
+            <p class="text-secondary mb-2">Kolichala Rajashekar, <span class="font-semibold text-dark">Souradyuti Paul</span>, Sushanta Karmakar and Subhajit Sidhanta</p>
+            <p class="text-sm text-secondary">42nd IEEE International Conference on Distributed Computing Systems (ICDCS 2022)</p>
+            <a href="https://doi.org/10.1109/ICDCS54860.2022.00144" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center text-primary font-medium text-sm hover:text-primary/80 transition-colors duration-200">DOI: ICDCS54860.2022.00144<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-4 h-4 ml-1"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"></path></svg></a>
+          </article>
+          </div>
+        </div>
+        <div data-year-group>
+          <h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">2019</h2>
+          <div class="space-y-4">
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Efficient Fair Multiparty Protocols using Blockchain and Trusted Hardware</h3>
+            <p class="text-secondary mb-2"><span class="font-semibold text-dark">Souradyuti Paul</span> and Ananya Shrivastava</p>
+            <p class="text-sm text-secondary">Latincrypt 2019, Springer, LNCS</p>
+          </article>
+          </div>
+        </div>
+        <div data-year-group>
+          <h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">2018</h2>
+          <div class="space-y-4">
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Message-locked Encryption with File Update</h3>
+            <p class="text-secondary mb-2">Suyash Kandele and <span class="font-semibold text-dark">Souradyuti Paul</span></p>
+            <p class="text-sm text-secondary">Applied Cryptography and Network Security (ACNS) 2018, Springer, LNCS</p>
+            <a href="https://doi.org/10.1007/978-3-319-93387-0_35" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center text-primary font-medium text-sm hover:text-primary/80 transition-colors duration-200">DOI: 978-3-319-93387-0_35<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-4 h-4 ml-1"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"></path></svg></a>
+          </article>
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Robust Multiparty Computation with Faster Verification Time</h3>
+            <p class="text-secondary mb-2"><span class="font-semibold text-dark">Souradyuti Paul</span> and Ananya Shrivastava</p>
+            <p class="text-sm text-secondary">23rd Australasian Conference on Information Security and Privacy (ACISP 2018), Springer, LNCS</p>
+            <a href="https://doi.org/10.1007/978-3-319-93638-3_8" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center text-primary font-medium text-sm hover:text-primary/80 transition-colors duration-200">DOI: 978-3-319-93638-3_8<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-4 h-4 ml-1"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"></path></svg></a>
+          </article>
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Key Assignment Scheme with Authenticated Encryption</h3>
+            <p class="text-secondary mb-2">Suyash Kandele and <span class="font-semibold text-dark">Souradyuti Paul</span></p>
+            <p class="text-sm text-secondary">IACR Transactions on Symmetric Cryptology, Vol. 2018, Issue 4</p>
+            <a href="https://doi.org/10.13154/tosc.v2018.i4.150-196" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center text-primary font-medium text-sm hover:text-primary/80 transition-colors duration-200">DOI: tosc.v2018.i4.150-196<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-4 h-4 ml-1"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"></path></svg></a>
+          </article>
+          </div>
+        </div>
+        <div data-year-group>
+          <h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">2017</h2>
+          <div class="space-y-4">
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">A New Constant-size Accountable Ring Signature Without Random Oracles</h3>
+            <p class="text-secondary mb-2">Sudhakar Kumawat and <span class="font-semibold text-dark">Souradyuti Paul</span></p>
+            <p class="text-sm text-secondary">Inscrypt 2017, Springer, LNCS</p>
+            <a href="https://doi.org/10.1007/978-3-319-75160-3_11" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center text-primary font-medium text-sm hover:text-primary/80 transition-colors duration-200">DOI: 978-3-319-75160-3_11<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-4 h-4 ml-1"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"></path></svg></a>
+          </article>
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">A New Approach to Deanonymization of Unreachable Bitcoin Nodes</h3>
+            <p class="text-secondary mb-2">Indradeep Mastan and <span class="font-semibold text-dark">Souradyuti Paul</span></p>
+            <p class="text-sm text-secondary">Cryptography and Network Security (CANS) 2017, Springer, LNCS</p>
+            <a href="https://doi.org/10.1007/978-3-030-02641-7_13" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center text-primary font-medium text-sm hover:text-primary/80 transition-colors duration-200">DOI: 978-3-030-02641-7_13<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-4 h-4 ml-1"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"></path></svg></a>
+          </article>
+          </div>
+        </div>
+        <div data-year-group>
+          <h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">2016</h2>
+          <div class="space-y-4">
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Indifferentiability Security of the Fast Widepipe Hash Mode: Breaking the Birthday Barrier</h3>
+            <p class="text-secondary mb-2">Dustin Moody, <span class="font-semibold text-dark">Souradyuti Paul</span>, and Daniel Smith-Tone</p>
+            <p class="text-sm text-secondary">Journal of Mathematical Cryptology, vol. 10, no. 2, pp. 101-133</p>
+            <a href="https://doi.org/10.1515/jmc-2014-0044" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center text-primary font-medium text-sm hover:text-primary/80 transition-colors duration-200">DOI: jmc-2014-0044<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-4 h-4 ml-1"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"></path></svg></a>
+          </article>
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Improved Indifferentiability Security for the JH Hash Mode</h3>
+            <p class="text-secondary mb-2">Dustin Moody, <span class="font-semibold text-dark">Souradyuti Paul</span>, and Daniel Smith-Tone</p>
+            <p class="text-sm text-secondary">Design, Codes and Cryptography, vol. 79, no.2, pp. 237-259</p>
+            <a href="https://doi.org/10.1007/s10623-015-0047-9" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center text-primary font-medium text-sm hover:text-primary/80 transition-colors duration-200">DOI: s10623-015-0047-9<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-4 h-4 ml-1"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"></path></svg></a>
+          </article>
+          </div>
+        </div>
+        <div data-year-group>
+          <h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">2012</h2>
+          <div class="space-y-4">
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Improved Indifferentiability Security for the JH Hash Mode (Extended Abstract)</h3>
+            <p class="text-secondary mb-2">Dustin Moody, <span class="font-semibold text-dark">Souradyuti Paul</span>, and Daniel Smith-Tone</p>
+            <p class="text-sm text-secondary">3rd SHA-3 Candidate Conference</p>
+          </article>
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">A Novel Permutation-based Hash Mode of Operation FP, and The Hash Function SAMOSA</h3>
+            <p class="text-secondary mb-2"><span class="font-semibold text-dark">Souradyuti Paul</span>, Ekawat Homsirikamol, and Kris Gaj</p>
+            <p class="text-sm text-secondary">Indocrypt 2012 Springer, LNCS</p>
+          </article>
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Third-Round Report of the SHA-3 Cryptographic Hash Algorithm Competition</h3>
+            <p class="text-secondary mb-2">Shu-jen Chang, Ray Perlner, William Burr, Meltem Sönmez Turan, John M. Kelsey, <span class="font-semibold text-dark">Souradyuti Paul</span>, and Lawrence E. Bassham</p>
+            <p class="text-sm text-secondary">NIST IR, vol. 7896. Department Of Commerce, Govt. of US</p>
+            <a href="https://doi.org/10.6028/NIST.IR.7896" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center text-primary font-medium text-sm hover:text-primary/80 transition-colors duration-200">DOI: NIST.IR.7896<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-4 h-4 ml-1"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"></path></svg></a>
+          </article>
+          </div>
+        </div>
+        <div data-year-group>
+          <h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">2011</h2>
+          <div class="space-y-4">
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Status Report on the Second Round of the SHA-3 Cryptographic Hash Algorithm Competition</h3>
+            <p class="text-secondary mb-2">Meltem Sönmez Turan, Ray Perlner, Lawrence E. Bassham, William Burr, Donghoon Chang, Shu-jen Chang, Morris J. Dworkin, John M. Kelsey, <span class="font-semibold text-dark">Souradyuti Paul</span>, and Rene Peralta</p>
+            <p class="text-sm text-secondary">NIST IR, vol. 7764. Department Of Commerce, Govt. of US</p>
+            <a href="https://doi.org/10.6028/NIST.IR.7764" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center text-primary font-medium text-sm hover:text-primary/80 transition-colors duration-200">DOI: NIST.IR.7764<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-4 h-4 ml-1"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"></path></svg></a>
+          </article>
+          </div>
+        </div>
+        <div data-year-group>
+          <h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">2010</h2>
+          <div class="space-y-4">
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Speeding Up the Wide-pipe: Secure and Fast Hashing</h3>
+            <p class="text-secondary mb-2">Mridul Nandi and <span class="font-semibold text-dark">Souradyuti Paul</span></p>
+            <p class="text-sm text-secondary">Indocrypt 2010, Springer, LNCS</p>
+          </article>
+          </div>
+        </div>
+        <div data-year-group>
+          <h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">2009</h2>
+          <div class="space-y-4">
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Status Report on the First Round of the SHA-3 Cryptographic Hash Algorithm Competition</h3>
+            <p class="text-secondary mb-2">Andrew Regenscheid, Ray Perlner, Shu jen Chang, John Kelsey, Mridul Nandi, and <span class="font-semibold text-dark">Souradyuti Paul</span></p>
+            <p class="text-sm text-secondary">NIST IR, vol. 7620. Department Of Commerce, Govt. of US</p>
+            <a href="https://doi.org/10.6028/NIST.IR.7620" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center text-primary font-medium text-sm hover:text-primary/80 transition-colors duration-200">DOI: NIST.IR.7620<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link w-4 h-4 ml-1"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"></path></svg></a>
+          </article>
+          </div>
+        </div>
+        <div data-year-group>
+          <h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">2007</h2>
+          <div class="space-y-4">
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">New Weaknesses in the Keystream Generation Algorithms of the Stream Ciphers TPy and Py</h3>
+            <p class="text-secondary mb-2">Gautham Sekar, <span class="font-semibold text-dark">Souradyuti Paul</span>, and Bart Preneel</p>
+            <p class="text-sm text-secondary">ISC 2007, Springer, LNCS</p>
+          </article>
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Attacks on the Stream Ciphers TPy6 and Py6 and Design of New Ciphers TPy6-A and TPy6-B</h3>
+            <p class="text-secondary mb-2">Gautham Sekar, <span class="font-semibold text-dark">Souradyuti Paul</span>, and Bart Preneel</p>
+            <p class="text-sm text-secondary">WEWoRC 2007, Springer, LNCS</p>
+          </article>
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Weaknesses in the Pseudorandom Bit Generation Algorithms of the Stream Ciphers TPypy and TPy</h3>
+            <p class="text-secondary mb-2">Gautham Sekar, <span class="font-semibold text-dark">Souradyuti Paul</span>, and Bart Preneel</p>
+            <p class="text-sm text-secondary">IACR ePrint 2007/075</p>
+          </article>
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Related-key Attacks on the Py-family of Ciphers and an Approach to Repair the Weaknesses</h3>
+            <p class="text-secondary mb-2">Gautham Sekar, <span class="font-semibold text-dark">Souradyuti Paul</span>, and Bart Preneel</p>
+            <p class="text-sm text-secondary">Indocrypt 2007, Springer, LNCS</p>
+          </article>
+          </div>
+        </div>
+        <div data-year-group>
+          <h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">2006</h2>
+          <div class="space-y-4">
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Cryptanalysis of Stream Ciphers Based on Arrays and Modular Addition (PhD Thesis)</h3>
+            <p class="text-secondary mb-2"><span class="font-semibold text-dark">Souradyuti Paul</span></p>
+            <p class="text-sm text-secondary">K.U. Leuven</p>
+          </article>
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Distinguishing Attack on the Stream Cipher Py</h3>
+            <p class="text-secondary mb-2"><span class="font-semibold text-dark">Souradyuti Paul</span>, Bart Preneel and Gautham Sekar</p>
+            <p class="text-sm text-secondary">FSE 2006, Springer, LNCS</p>
+          </article>
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">On the (In)security of Stream Ciphers Based on Arrays and Modular Addition</h3>
+            <p class="text-secondary mb-2"><span class="font-semibold text-dark">Souradyuti Paul</span>, and Bart Preneel</p>
+            <p class="text-sm text-secondary">Asiacrypt 2006, Springer, LNCS</p>
+          </article>
+          </div>
+        </div>
+        <div data-year-group>
+          <h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">2005</h2>
+          <div class="space-y-4">
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Solving Systems of Differential Equations of Addition and Cryptanalysis of the Helix Cipher</h3>
+            <p class="text-secondary mb-2"><span class="font-semibold text-dark">Souradyuti Paul</span>, and Bart Preneel</p>
+            <p class="text-sm text-secondary">ACISP 2005, Springer, LNCS</p>
+          </article>
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Cryptology: A Mathematician's Quest for Making and Breaking the Code</h3>
+            <p class="text-secondary mb-2"><span class="font-semibold text-dark">Souradyuti Paul</span></p>
+            <p class="text-sm text-secondary">Point, A Mathematical Journal of the Department of Mathematics, Sree Chaitanya College</p>
+          </article>
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Near Optimal Algorithms for Solving Differential Equations of Addition with Batch Queries</h3>
+            <p class="text-secondary mb-2"><span class="font-semibold text-dark">Souradyuti Paul</span>, and Bart Preneel</p>
+            <p class="text-sm text-secondary">Indocrypt 2005, Springer, LNCS</p>
+          </article>
+          </div>
+        </div>
+        <div data-year-group>
+          <h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">2004</h2>
+          <div class="space-y-4">
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">A New Weakness in the RC4 Keystream Generator and an Approach to Improve the Security of the Cipher</h3>
+            <p class="text-secondary mb-2"><span class="font-semibold text-dark">Souradyuti Paul</span>, and Bart Preneel</p>
+            <p class="text-sm text-secondary">FSE 2004, Springer, LNCS</p>
+          </article>
+          </div>
+        </div>
+        <div data-year-group>
+          <h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">2003</h2>
+          <div class="space-y-4">
+          <article class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 p-6" data-pub>
+            <h3 class="text-xl font-semibold text-dark mb-2 leading-tight">Analysis of Non-fortuitous Predictive States of the RC4 Keystream Generator</h3>
+            <p class="text-secondary mb-2"><span class="font-semibold text-dark">Souradyuti Paul</span>, and Bart Preneel</p>
+            <p class="text-sm text-secondary">Indocrypt 2003, Springer, LNCS</p>
+          </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section></div>
+
+<div data-page="news-events" id="news-events"><section class="w-full bg-white py-16 lg:py-20"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="sec-head"><p class="sec-eyebrow">अद्यतन</p><h2>समाचार एवं कार्यक्रम</h2></div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><div class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 overflow-hidden h-full flex flex-col"><div class="w-full h-48 bg-gray-200 overflow-hidden"><a href="#event-techedu2026"><img alt="आईआईटी भिलाई में लाइव बहुभाषी अनुवादक का प्रदर्शन करते हुए अरूप कुमार पॉल" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" src="news/techEduLang2026/img_1966.jpg"></a></div><div class="p-6 flex-1 flex flex-col"><div class="flex items-center justify-between mb-4"><span class="text-xs font-medium px-3 py-1 rounded-full bg-orange-100 text-orange-800">कार्यक्रम</span><span class="text-sm text-secondary" data-date="2026-12-04">4–5 दिसंबर 2026</span></div><h3 class="text-xl font-semibold text-dark mb-3 leading-tight">तकनीकी शिक्षा एवं भारतीय भाषाएँ कार्यशाला में लाइव बहुभाषी अनुवादक का प्रदर्शन</h3><div class="flex-1"><p class="text-secondary leading-relaxed">SPrInG Labs के सदस्य अरूप कुमार पॉल और उनकी टीम ने कक्षा के लिए एक रियल-टाइम अनुवादक का लाइव प्रदर्शन किया, जिससे विद्यार्थी अंग्रेज़ी व्याख्यान हिंदी, बांग्ला, तमिल या तेलुगु में सुन सकते हैं।</p><a class="text-primary hover:text-primary-dark font-medium text-sm transition-colors duration-200 mt-2 inline-flex items-center" href="#event-techedu2026">और पढ़ें →</a></div></div></div><div class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 overflow-hidden h-full flex flex-col"><div class="w-full h-48 bg-gray-200 overflow-hidden"><img alt="सिविल लाइंस, दुर्ग, छत्तीसगढ़ में आईआईटी भिलाई आईटी पार्क।" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" src="news/news241125.jpg"></div><div class="p-6 flex-1 flex flex-col"><div class="flex items-center justify-between mb-4"><span class="text-xs font-medium px-3 py-1 rounded-full bg-green-100 text-green-800">उपलब्धि</span><span class="text-sm text-secondary" data-date="2025-11-24">24 नवंबर 2025</span></div><h3 class="text-xl font-semibold text-dark mb-3 leading-tight">सिविल लाइंस, दुर्ग, छत्तीसगढ़ में आईआईटी भिलाई आईटी पार्क।</h3><div class="flex-1"><p class="text-secondary leading-relaxed">यह दिन आईआईटी भिलाई के लिए एक महत्वपूर्ण उपलब्धि है। आईआईटी भिलाई आईटी पार्क सिविल लाइंस, दुर्ग, छत्तीसगढ़ में आधिकारिक रूप से अस्तित्व में आ गया है...</p><button class="text-primary hover:text-primary-dark font-medium text-sm transition-colors duration-200 mt-2 flex items-center" data-readmore="0" data-short-text="यह दिन आईआईटी भिलाई के लिए एक महत्वपूर्ण उपलब्धि है। आईआईटी भिलाई आईटी पार्क सिविल लाइंस, दुर्ग, छत्तीसगढ़ में आधिकारिक रूप से अस्तित्व में आ गया है..." data-long-text="यह दिन आईआईटी भिलाई के लिए एक महत्वपूर्ण उपलब्धि है। आईआईटी भिलाई आईटी पार्क सिविल लाइंस, दुर्ग, छत्तीसगढ़ में आधिकारिक रूप से अस्तित्व में आ गया है, जिसके लिए भूमि ज़िला प्रशासन, दुर्ग द्वारा उदारतापूर्वक प्रदान की गई है। उद्घाटन समारोह छत्तीसगढ़ के स्कूल शिक्षा मंत्री, दुर्ग के कलेक्टर और आईआईटी भिलाई के निदेशक की गरिमामयी उपस्थिति में संपन्न हुआ।" data-short-btn="और पढ़ें&lt;svg class=&quot;w-4 h-4 ml-1&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 9l-7 7-7-7&quot;&gt;&lt;/path&gt;&lt;/svg&gt;" data-long-btn="कम दिखाएँ&lt;svg class=&quot;w-4 h-4 ml-1&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M5 15l7-7 7 7&quot;&gt;&lt;/path&gt;&lt;/svg&gt;" type="button">और पढ़ें<svg width="16" height="16" class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button></div></div></div><div class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 overflow-hidden h-full flex flex-col"><div class="w-full h-48 bg-gray-200 overflow-hidden"><img alt="संकाय उन्नयन कार्यक्रम" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" src="news/news280325.png"></div><div class="p-6 flex-1 flex flex-col"><div class="flex items-center justify-between mb-4"><span class="text-xs font-medium px-3 py-1 rounded-full bg-orange-100 text-orange-800">कार्यक्रम</span><span class="text-sm text-secondary" data-date="2025-03-17">17 मार्च 2025</span></div><h3 class="text-xl font-semibold text-dark mb-3 leading-tight">संकाय उन्नयन कार्यक्रम</h3><div class="flex-1"><p class="text-secondary leading-relaxed">आईआईटी भिलाई में आयोजित “फिनटेक सुरक्षा के उन्नत विषय” पर संकाय उन्नयन कार्यक्रम सफलतापूर्वक संपन्न हुआ। इस गहन पाठ्यक्रम का केंद्र...</p><button class="text-primary hover:text-primary-dark font-medium text-sm transition-colors duration-200 mt-2 flex items-center" data-readmore="1" data-short-text="आईआईटी भिलाई में आयोजित “फिनटेक सुरक्षा के उन्नत विषय” पर संकाय उन्नयन कार्यक्रम सफलतापूर्वक संपन्न हुआ। इस गहन पाठ्यक्रम का केंद्र..." data-long-text="आईआईटी भिलाई में आयोजित “फिनटेक सुरक्षा के उन्नत विषय” पर संकाय उन्नयन कार्यक्रम सफलतापूर्वक संपन्न हुआ। इस गहन पाठ्यक्रम का केंद्र फिनटेक और ब्लॉकचेन के उन्नत विषय थे। इसका उद्देश्य संकाय सदस्यों को सुरक्षा पद्धतियाँ सिखाने में सक्षम बनाना था, ताकि विद्यार्थी वित्तीय साइबर खतरों से बचाव के लिए तैयार रहें।" data-short-btn="और पढ़ें&lt;svg class=&quot;w-4 h-4 ml-1&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 9l-7 7-7-7&quot;&gt;&lt;/path&gt;&lt;/svg&gt;" data-long-btn="कम दिखाएँ&lt;svg class=&quot;w-4 h-4 ml-1&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M5 15l7-7 7 7&quot;&gt;&lt;/path&gt;&lt;/svg&gt;" type="button">और पढ़ें<svg width="16" height="16" class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button></div></div></div><div class="bg-white rounded-lg border border-gray-200 hover:shadow-lg transition-all duration-300 hover:border-primary/20 overflow-hidden h-full flex flex-col"><div class="w-full h-48 bg-gray-200 overflow-hidden"><img alt="फिनटेक बूटकैंप" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" src="news/news030225.jpg"></div><div class="p-6 flex-1 flex flex-col"><div class="flex items-center justify-between mb-4"><span class="text-xs font-medium px-3 py-1 rounded-full bg-orange-100 text-orange-800">कार्यक्रम</span><span class="text-sm text-secondary" data-date="2025-02-03">3 फ़रवरी 2025</span></div><h3 class="text-xl font-semibold text-dark mb-3 leading-tight">फिनटेक बूटकैंप</h3><div class="flex-1"><p class="text-secondary leading-relaxed">आईआईटी भिलाई में आयोजित एक विशेष फिनटेक बूटकैंप ने अपने प्रतिभागियों का सफलतापूर्वक कौशल उन्नयन किया। इस गहन कार्यक्रम में वित्त के भविष्य से जुड़े...</p><button class="text-primary hover:text-primary-dark font-medium text-sm transition-colors duration-200 mt-2 flex items-center" data-readmore="2" data-short-text="आईआईटी भिलाई में आयोजित एक विशेष फिनटेक बूटकैंप ने अपने प्रतिभागियों का सफलतापूर्वक कौशल उन्नयन किया। इस गहन कार्यक्रम में वित्त के भविष्य से जुड़े..." data-long-text="आईआईटी भिलाई में आयोजित एक विशेष फिनटेक बूटकैंप ने अपने प्रतिभागियों का सफलतापूर्वक कौशल उन्नयन किया। इस गहन कार्यक्रम में वित्त के भविष्य से जुड़े आवश्यक विषय, जैसे ब्लॉकचेन और वित्तीय प्रौद्योगिकी, शामिल थे। प्रतिभागियों ने व्यावहारिक कार्यशालाओं और एक हैकाथॉन में भाग लिया।" data-short-btn="और पढ़ें&lt;svg class=&quot;w-4 h-4 ml-1&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M19 9l-7 7-7-7&quot;&gt;&lt;/path&gt;&lt;/svg&gt;" data-long-btn="कम दिखाएँ&lt;svg class=&quot;w-4 h-4 ml-1&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M5 15l7-7 7 7&quot;&gt;&lt;/path&gt;&lt;/svg&gt;" type="button">और पढ़ें<svg width="16" height="16" class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button></div></div></div></div></div></section></div>
+
+<div data-page="event-techedu2026" hidden><section class="w-full bg-white py-8 lg:py-12"><div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><div class="mb-8"><a class="inline-flex items-center text-primary font-medium hover:text-primary/80 transition-colors duration-200" href="#news-events"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left w-4 h-4 mr-2" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>समाचार एवं कार्यक्रम पर वापस जाएँ</a></div><div class="mb-8"><span class="text-xs font-medium px-3 py-1 rounded-full bg-orange-100 text-orange-800">कार्यक्रम</span><h2 class="text-3xl lg:text-4xl font-bold text-dark mt-4 mb-6 leading-tight">तकनीकी शिक्षा एवं भारतीय भाषाएँ कार्यशाला में लाइव बहुभाषी अनुवादक का प्रदर्शन</h2></div><div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8"><div class="flex items-center space-x-3 p-4 bg-gray-50 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-primary flex-shrink-0" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><div><h3 class="font-semibold text-gray-900 text-sm">स्थान</h3><p class="text-gray-700 text-sm">L106, आईआईटी भिलाई</p></div></div><div class="flex items-center space-x-3 p-4 bg-gray-50 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-primary flex-shrink-0" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg><div><h3 class="font-semibold text-gray-900 text-sm">तिथियाँ</h3><p class="text-gray-700 text-sm">4–5 दिसंबर 2026</p></div></div><div class="flex items-center space-x-3 p-4 bg-gray-50 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-primary flex-shrink-0" aria-hidden="true"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></svg><div><h3 class="font-semibold text-gray-900 text-sm">संयुक्त आयोजक</h3><p class="text-gray-700 text-sm">आईआईटी भिलाई एवं शिक्षा संस्कृति उत्थान न्यास, नई दिल्ली</p></div></div></div><div class="mb-12"><div class="rounded-lg overflow-hidden shadow-md"><img alt="आईआईटी भिलाई में लाइव बहुभाषी अनुवादक का प्रदर्शन करते हुए अरूप कुमार पॉल" class="w-full h-64 lg:h-80 object-cover" src="news/techEduLang2026/img_1966.jpg"></div></div><div class="mb-12"><div class="prose max-w-none"><h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">प्रदर्शन के बारे में</h2><div class="text-gray-700 leading-relaxed text-lg"><p class="mb-4">SPrInG Labs के सदस्य अरूप कुमार पॉल और उनकी टीम ने दर्शकों के सामने एक ऐसे सॉफ़्टवेयर सिस्टम का लाइव प्रदर्शन किया, जो कई भारतीय भाषाओं — हिंदी, बांग्ला, तमिल और तेलुगु — में वाणी का रियल-टाइम अनुवाद करता है। यह उन कक्षाओं के लिए बनाया गया है जहाँ विद्यार्थी अलग-अलग भाषाई पृष्ठभूमि से आते हैं। यह आसानी से बड़े पैमाने पर लागू किया जा सकता है: इसे चलाने के लिए केवल हाई-स्पीड वाई-फ़ाई की आवश्यकता होती है।</p><p class="mb-4">इस प्रणाली का उद्देश्य कक्षा में सीखने को अधिक समावेशी, सुलभ और प्रभावी बनाना है। शिक्षक अंग्रेज़ी में पढ़ाते हैं, जबकि प्रत्येक विद्यार्थी अपनी पसंदीदा भाषा में सुनता है।</p></div></div></div><div class="mb-12"><div class="prose max-w-none"><h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">यह कैसे काम करता है</h2><div class="text-gray-700 leading-relaxed text-lg"><p class="mb-4">शिक्षक केवल लैपटॉप में बोलते हैं। सिस्टम हर वाक्य को रियल-टाइम में संसाधित करता है और एक सेकंड से भी कम समय में अनूदित ऑडियो विद्यार्थियों के स्मार्टफ़ोन और ईयरफ़ोन तक पहुँचा देता है, साथ ही संबंधित पाठ उनकी स्क्रीन पर दिखता है। विद्यार्थियों को कोई ऐप इंस्टॉल नहीं करना पड़ता: वे केवल एक QR कोड स्कैन करके कक्षा सत्र से जुड़ जाते हैं।</p><p class="mb-4">संवाद दोनों दिशाओं में होता है। विद्यार्थी अपनी भाषा में प्रश्न पूछ सकते हैं; ये प्रश्न अंग्रेज़ी में अनूदित होकर शिक्षक तक ऑडियो और पाठ दोनों रूपों में पहुँचते हैं, जबकि अन्य विद्यार्थी उन्हें अपनी-अपनी भाषा में प्राप्त करते हैं।</p><p class="mb-4">पूरा समाधान परिसर में ही (ऑन-प्रिमाइसेस) चलता है। सारी प्रोसेसिंग कॉलेज परिसर में लगे एक शक्तिशाली कंप्यूटर पर होती है, इसलिए न इंटरनेट कनेक्शन की ज़रूरत है और न ही प्रति कक्षा उपयोग शुल्क की। कक्षा का ऑडियो और बातचीत परिसर के भीतर ही रहते हैं, जिससे संस्थान को अपने डेटा पर अधिक निजता और नियंत्रण मिलता है। एक इंस्टॉलेशन एक साथ बारह कक्षाओं तक को सहायता दे सकता है।</p><p class="mb-4">यह प्रणाली मुख्य रूप से अग्रणी शोध समुदायों, विशेषकर आईआईटी मद्रास से जुड़े समुदायों द्वारा विकसित मुक्त और ओपन-सोर्स तकनीकों पर आधारित है। इन्हें शैक्षणिक परिवेश के अनुरूप ढाला गया है — संस्थान-विशिष्ट शब्दावली, संकाय सदस्यों के नामों का सही उच्चारण और वर्तनी, “सेमेस्टर” जैसे सामान्य शैक्षणिक शब्द, तथा उपयुक्त भाषा और शिष्टता के स्तर को शामिल करके।</p><p class="mb-4">कम विलंब, बहुभाषी क्षमता और वास्तविक कक्षा डेटा से निरंतर सुधार की संभावना के साथ, यह प्रणाली व्यावसायिक क्लाउड अनुवाद सेवाओं का एक स्केलेबल और किफ़ायती विकल्प है। इंटरनेट पर निर्भर और उपयोग-समय के आधार पर शुल्क लेने वाली सशुल्क सेवाओं के विपरीत, यह बहुभाषी शिक्षा के लिए संस्थान-नियंत्रित, निजता-केंद्रित और टिकाऊ दृष्टिकोण प्रदान करता है।</p></div></div></div><div class="mb-12"><h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">कार्यक्रम गैलरी</h2><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"><div class="group"><a href="news/techEduLang2026/img_1966.jpg" target="_blank" rel="noopener" class="block aspect-video rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200"><img alt="तकनीकी शिक्षा एवं भारतीय भाषाएँ कार्यशाला - चित्र 1" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="news/techEduLang2026/img_1966.jpg"></a></div><div class="group"><a href="news/techEduLang2026/img_1933.jpg" target="_blank" rel="noopener" class="block aspect-video rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200"><img alt="तकनीकी शिक्षा एवं भारतीय भाषाएँ कार्यशाला - चित्र 2" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="news/techEduLang2026/img_1933.jpg"></a></div><div class="group"><a href="news/techEduLang2026/img_1931.jpg" target="_blank" rel="noopener" class="block aspect-video rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200"><img alt="तकनीकी शिक्षा एवं भारतीय भाषाएँ कार्यशाला - चित्र 3" loading="lazy" style="object-position:center 25%" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="news/techEduLang2026/img_1931.jpg"></a></div><div class="group"><a href="news/techEduLang2026/img_1697.jpg" target="_blank" rel="noopener" class="block aspect-video rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200"><img alt="तकनीकी शिक्षा एवं भारतीय भाषाएँ कार्यशाला - चित्र 4" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="news/techEduLang2026/img_1697.jpg"></a></div><div class="group"><a href="news/techEduLang2026/img_1761.jpg" target="_blank" rel="noopener" class="block aspect-video rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200"><img alt="तकनीकी शिक्षा एवं भारतीय भाषाएँ कार्यशाला - चित्र 5" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="news/techEduLang2026/img_1761.jpg"></a></div><div class="group"><a href="news/techEduLang2026/img_9676.jpg" target="_blank" rel="noopener" class="block aspect-video rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200"><img alt="तकनीकी शिक्षा एवं भारतीय भाषाएँ कार्यशाला - चित्र 6" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="news/techEduLang2026/img_9676.jpg"></a></div><div class="group"><a href="news/techEduLang2026/img_1758.jpg" target="_blank" rel="noopener" class="block aspect-video rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200"><img alt="तकनीकी शिक्षा एवं भारतीय भाषाएँ कार्यशाला - चित्र 7" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="news/techEduLang2026/img_1758.jpg"></a></div><div class="group"><a href="news/techEduLang2026/img_9632.jpg" target="_blank" rel="noopener" class="block aspect-video rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200"><img alt="तकनीकी शिक्षा एवं भारतीय भाषाएँ कार्यशाला - चित्र 8" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="news/techEduLang2026/img_9632.jpg"></a></div><div class="group"><a href="news/techEduLang2026/img_9681.jpg" target="_blank" rel="noopener" class="block aspect-video rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200"><img alt="तकनीकी शिक्षा एवं भारतीय भाषाएँ कार्यशाला - चित्र 9" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="news/techEduLang2026/img_9681.jpg"></a></div></div></div></div></section></div>
+
+<div data-page="project-1" hidden><section class="w-full bg-white py-8 lg:py-12"><div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><div class="mb-8"><a class="inline-flex items-center text-primary font-medium hover:text-primary/80 transition-colors duration-200" href="#projects"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left w-4 h-4 mr-2" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>परियोजनाओं पर वापस जाएँ</a></div><div class="mb-8"><h2 class="text-3xl lg:text-4xl font-bold text-dark mb-6 leading-tight">पीयर-टू-पीयर (P2P) सौर ऊर्जा व्यापार प्लेटफ़ॉर्म</h2></div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8"><div class="flex items-center space-x-3 p-4 bg-gray-50 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building2 lucide-building-2 w-5 h-5 text-primary flex-shrink-0" aria-hidden="true"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></svg><div><h3 class="font-semibold text-gray-900 text-sm">वित्तपोषक एजेंसी</h3><p class="text-gray-700 text-sm">C3iHub (आईआईटी कानपुर)</p></div></div><div class="flex items-center space-x-3 p-4 bg-gray-50 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar w-5 h-5 text-primary flex-shrink-0" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg><div><h3 class="font-semibold text-gray-900 text-sm">परियोजना अवधि</h3><p class="text-gray-700 text-sm">2022 - 2027</p></div></div></div><div class="mb-8"><div class="rounded-lg overflow-hidden shadow-md"><img alt="पीयर-टू-पीयर (P2P) सौर ऊर्जा व्यापार प्लेटफ़ॉर्म" class="w-full h-64 lg:h-80 object-cover" src="projects/solarEnergyTrading/set1.jpg"></div></div><div class="mb-12"></div><div class="mb-12"><div class="prose max-w-none"><h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">समस्या कथन</h2><div class="text-gray-700 leading-relaxed text-lg"><p class="mb-4">छतों पर लगे सौर पैनलों से उत्पन्न सौर ऊर्जा कुशल वितरण और व्यापार के अभाव में अक्सर अप्रयुक्त रह जाती है। इस परियोजना का उद्देश्य सौर ऊर्जा के पीयर-टू-पीयर व्यापार के लिए एक स्मार्ट मीटर और विकेंद्रीकृत प्लेटफ़ॉर्म बनाना तथा प्रोज़्यूमर्स और उपभोक्ताओं के बीच विवादों के निपटारे के लिए ब्लॉकचेन को लागू करना है।</p></div></div></div><div class="mb-12"><div class="prose max-w-none"><h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">कार्यान्वयन दृष्टिकोण</h2><div class="text-gray-700 leading-relaxed text-lg"><p class="mb-4">विकेंद्रीकृत ऊर्जा अर्थव्यवस्था को समर्थन देने वाला तकनीकी हस्तक्षेप स्थानीय सशक्तिकरण को बढ़ावा देकर, नवाचार को प्रोत्साहित करके और सतत विकास को आगे बढ़ाकर विकास का एक सशक्त प्रेरक बन सकता है। </p><p class="mb-4">आईआईटी भिलाई में हमने एक प्रोटोटाइप ई-मार्केटप्लेस डिज़ाइन और प्रदर्शित किया है, जो परिसर के भीतर एक छत से दूसरी छत तक सौर ऊर्जा का सुरक्षित व्यापार संभव बनाता है।</p><p class="mb-4">हमारा मत है कि भारत — और उसमें कार्यरत एजेंसियों और संगठनों — को विकेंद्रीकृत आर्थिक मॉडलों की ओर बढ़ने पर गंभीरता से विचार करना चाहिए, जहाँ सौर ऊर्जा स्वयं एक प्रकार की मुद्रा के रूप में कार्य कर सके। ऐसा मौलिक बदलाव न केवल केंद्रीकृत और अनवीकरणीय ऊर्जा स्रोतों पर निर्भरता कम करेगा, बल्कि ऊर्जा सुरक्षा और स्थानीय आर्थिक सशक्तिकरण पर भारत के बढ़ते ज़ोर के अनुरूप भी होगा। सौर ऊर्जा को संसाधन और विनिमय के माध्यम — दोनों रूपों में उपयोग करके भारत सतत विकास का एक ऐसा नवोन्मेषी मॉडल प्रस्तुत कर सकता है, जो ऊर्जा तक पहुँच, वित्तीय समावेशन और पर्यावरण संरक्षण को एक साथ जोड़ता है।</p></div></div></div><div class="mb-12"><h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">परियोजना गैलरी</h2><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"><div class="group"><div class="aspect-video rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200"><img alt="पीयर-टू-पीयर (P2P) सौर ऊर्जा व्यापार प्लेटफ़ॉर्म - गैलरी 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="projects/solarEnergyTrading/set1.jpeg"></div></div><div class="group"><div class="aspect-video rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200"><img alt="पीयर-टू-पीयर (P2P) सौर ऊर्जा व्यापार प्लेटफ़ॉर्म - गैलरी 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="projects/solarEnergyTrading/set2.jpg"></div></div><div class="group"><div class="aspect-video rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200"><img alt="पीयर-टू-पीयर (P2P) सौर ऊर्जा व्यापार प्लेटफ़ॉर्म - गैलरी 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="projects/solarEnergyTrading/set3.jpg"></div></div><div class="group"><div class="aspect-video rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200"><img alt="पीयर-टू-पीयर (P2P) सौर ऊर्जा व्यापार प्लेटफ़ॉर्म - गैलरी 5" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="projects/solarEnergyTrading/set4.jpg"></div></div><div class="group"><div class="aspect-video rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200"><img alt="पीयर-टू-पीयर (P2P) सौर ऊर्जा व्यापार प्लेटफ़ॉर्म - गैलरी 6" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="projects/solarEnergyTrading/set5.jpg"></div></div><div class="group"><div class="aspect-video rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200"><img alt="पीयर-टू-पीयर (P2P) सौर ऊर्जा व्यापार प्लेटफ़ॉर्म - गैलरी 7" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="projects/solarEnergyTrading/set6.jpg"></div></div></div></div></div></section></div>
+
+<div data-page="project-2" hidden><section class="w-full bg-white py-8 lg:py-12"><div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><div class="mb-8"><a class="inline-flex items-center text-primary font-medium hover:text-primary/80 transition-colors duration-200" href="#projects"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left w-4 h-4 mr-2" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>परियोजनाओं पर वापस जाएँ</a></div><div class="mb-8"><h2 class="text-3xl lg:text-4xl font-bold text-dark mb-6 leading-tight">कलाकृति व्यापार प्लेटफ़ॉर्म</h2></div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8"><div class="flex items-center space-x-3 p-4 bg-gray-50 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building2 lucide-building-2 w-5 h-5 text-primary flex-shrink-0" aria-hidden="true"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></svg><div><h3 class="font-semibold text-gray-900 text-sm">वित्तपोषक एजेंसी</h3><p class="text-gray-700 text-sm">IBITF और SAPIO Analytics</p></div></div><div class="flex items-center space-x-3 p-4 bg-gray-50 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar w-5 h-5 text-primary flex-shrink-0" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg><div><h3 class="font-semibold text-gray-900 text-sm">परियोजना अवधि</h3><p class="text-gray-700 text-sm">2023 - 2027</p></div></div></div><div class="mb-8"><div class="rounded-lg overflow-hidden shadow-md"><img alt="कलाकृति व्यापार प्लेटफ़ॉर्म" class="w-full h-64 lg:h-80 object-cover" src="projects/artworkTradingPlatform/atp1.jpg"></div></div><div class="mb-12"><div class="prose max-w-none"><h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">समस्या कथन</h2><div class="text-gray-700 leading-relaxed text-lg"><p class="mb-4"></p></div></div></div><div class="mb-12"><div class="prose max-w-none"><h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">कार्यान्वयन दृष्टिकोण</h2><div class="text-gray-700 leading-relaxed text-lg"><p class="mb-4"></p></div></div></div></div></section></div>
+
+<div data-page="project-3" hidden><section class="w-full bg-white py-8 lg:py-12"><div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><div class="mb-8"><a class="inline-flex items-center text-primary font-medium hover:text-primary/80 transition-colors duration-200" href="#projects"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left w-4 h-4 mr-2" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>परियोजनाओं पर वापस जाएँ</a></div><div class="mb-8"><h2 class="text-3xl lg:text-4xl font-bold text-dark mb-6 leading-tight">छत्तीसगढ़ के उत्पादों के लिए जीआई-टैग का कार्यान्वयन</h2></div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8"><div class="flex items-center space-x-3 p-4 bg-gray-50 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building2 lucide-building-2 w-5 h-5 text-primary flex-shrink-0" aria-hidden="true"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></svg><div><h3 class="font-semibold text-gray-900 text-sm">वित्तपोषक एजेंसी</h3><p class="text-gray-700 text-sm">IBITF</p></div></div><div class="flex items-center space-x-3 p-4 bg-gray-50 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar w-5 h-5 text-primary flex-shrink-0" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg><div><h3 class="font-semibold text-gray-900 text-sm">परियोजना अवधि</h3><p class="text-gray-700 text-sm">2023 - 2027</p></div></div></div><div class="mb-8"><div class="rounded-lg overflow-hidden shadow-md"><img alt="छत्तीसगढ़ के उत्पादों के लिए जीआई-टैग का कार्यान्वयन" class="w-full h-64 lg:h-80 object-cover" src="projects/giTags/gi1.jpg"></div></div><div class="mb-12"><div class="prose max-w-none"><h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">समस्या कथन</h2><div class="text-gray-700 leading-relaxed text-lg"><p class="mb-4"></p></div></div></div><div class="mb-12"><div class="prose max-w-none"><h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">कार्यान्वयन दृष्टिकोण</h2><div class="text-gray-700 leading-relaxed text-lg"><p class="mb-4"></p></div></div></div></div></section></div>
+
+<div data-page="project-4" hidden><section class="w-full bg-white py-8 lg:py-12"><div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><div class="mb-8"><a class="inline-flex items-center text-primary font-medium hover:text-primary/80 transition-colors duration-200" href="#projects"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left w-4 h-4 mr-2" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>परियोजनाओं पर वापस जाएँ</a></div><div class="mb-8"><h2 class="text-3xl lg:text-4xl font-bold text-dark mb-6 leading-tight">फिनटेक सुरक्षा और अनुप्रयोग</h2></div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8"><div class="flex items-center space-x-3 p-4 bg-gray-50 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building2 lucide-building-2 w-5 h-5 text-primary flex-shrink-0" aria-hidden="true"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></svg><div><h3 class="font-semibold text-gray-900 text-sm">वित्तपोषक एजेंसी</h3><p class="text-gray-700 text-sm">MeitY (इलेक्ट्रॉनिकी और सूचना प्रौद्योगिकी मंत्रालय)</p></div></div><div class="flex items-center space-x-3 p-4 bg-gray-50 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar w-5 h-5 text-primary flex-shrink-0" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg><div><h3 class="font-semibold text-gray-900 text-sm">परियोजना अवधि</h3><p class="text-gray-700 text-sm">2024 - 2029</p></div></div></div><div class="mb-8"><div class="rounded-lg overflow-hidden shadow-md"><img alt="फिनटेक सुरक्षा और अनुप्रयोग" class="w-full h-64 lg:h-80 object-cover" src="projects/fintechSecurity/fs1.jpg"></div></div><div class="mb-12"><div class="prose max-w-none"><h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">समस्या कथन</h2><div class="text-gray-700 leading-relaxed text-lg"><p class="mb-4"></p></div></div></div><div class="mb-12"><div class="prose max-w-none"><h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">कार्यान्वयन दृष्टिकोण</h2><div class="text-gray-700 leading-relaxed text-lg"><p class="mb-4"></p></div></div></div></div></section></div>
+
+<div data-page="project-5" hidden><section class="w-full bg-white py-8 lg:py-12"><div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><div class="mb-8"><a class="inline-flex items-center text-primary font-medium hover:text-primary/80 transition-colors duration-200" href="#projects"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left w-4 h-4 mr-2" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>परियोजनाओं पर वापस जाएँ</a></div><div class="mb-8"><h2 class="text-3xl lg:text-4xl font-bold text-dark mb-6 leading-tight">छत्तीसगढ़ प्रशासन के लिए विविध ई-गवर्नेंस एवं सुरक्षा समाधान</h2></div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8"><div class="flex items-center space-x-3 p-4 bg-gray-50 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building2 lucide-building-2 w-5 h-5 text-primary flex-shrink-0" aria-hidden="true"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></svg><div><h3 class="font-semibold text-gray-900 text-sm">वित्तपोषक एजेंसी</h3><p class="text-gray-700 text-sm">विभिन्न सरकारी एजेंसियाँ</p></div></div><div class="flex items-center space-x-3 p-4 bg-gray-50 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar w-5 h-5 text-primary flex-shrink-0" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg><div><h3 class="font-semibold text-gray-900 text-sm">परियोजना अवधि</h3><p class="text-gray-700 text-sm">2024 - </p></div></div></div><div class="mb-8"><div class="rounded-lg overflow-hidden shadow-md"><img alt="छत्तीसगढ़ प्रशासन के लिए विविध ई-गवर्नेंस एवं सुरक्षा समाधान" class="w-full h-64 lg:h-80 object-cover" src="projects/egovSecuritySolCG/egssc.jpg"></div></div><div class="mb-12"><div class="prose max-w-none"><h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">समस्या कथन</h2><div class="text-gray-700 leading-relaxed text-lg"><p class="mb-4"></p></div></div></div><div class="mb-12"><div class="prose max-w-none"><h2 class="text-2xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">कार्यान्वयन दृष्टिकोण</h2><div class="text-gray-700 leading-relaxed text-lg"><p class="mb-4"></p></div></div></div></div></section></div>
+<footer class="w-full bg-gray-100 border-t border-gray-200 "><div class="flex flex-col lg:flex-row justify-between items-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6"><div class="text-center"><p class="text-gray-700 text-sm my-2">© 2026 <span class="font-semibold">SPRING Labs</span>: सर्वाधिकार सुरक्षित।</p></div><div><p class="text-gray-700 text-sm my-2 text-center lg:text-right">"SPRING Labs" नाम <span class="font-semibold">डॉ. धीमान साहा (सीएसई, आईआईटी भिलाई)</span> द्वारा दिया गया</p></div></div></footer></div>
+  
+
+<div id="apply-dialog-templates"><template data-dialog-role="0" data-dialog-step="list"><div class="fixed inset-0 bg-black/85 flex items-center justify-center p-4 z-50" data-dialog=""><div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-hidden"><div class="border-b border-gray-200 p-4 flex items-center justify-between"><div></div><h3 class="text-lg font-semibold text-dark">इंटर्नशिप विषय चुनें</h3><button class="text-gray-400 hover:text-gray-600 transition-colors" data-dialog-close=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x h-5 w-5" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div class="p-6 overflow-y-auto max-h-[60vh]"><div class="space-y-4"><p class="text-sm text-secondary">इंटर्न पद के लिए शोध विषय चुनें:</p><button class="w-full text-left p-4 border border-gray-200 rounded-lg hover:border-primary hover:bg-primary/5 transition-all duration-200" data-dialog-topic="0"><div class="font-medium text-dark">ब्लॉकचेन तकनीक / साइबर सुरक्षा</div></button><button class="w-full text-left p-4 border border-gray-200 rounded-lg hover:border-primary hover:bg-primary/5 transition-all duration-200" data-dialog-topic="1"><div class="font-medium text-dark">एआई / एमएल / जनरेटिव मॉडलिंग</div></button></div></div></div></div></template>
+<template data-dialog-role="0" data-dialog-step="0"><div class="fixed inset-0 bg-black/85 flex items-center justify-center p-4 z-50" data-dialog=""><div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-hidden"><div class="border-b border-gray-200 p-4 flex items-center justify-between"><button class="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors" data-dialog-back=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left h-4 w-4" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>विषयों पर वापस जाएँ</button><h3 class="text-lg font-semibold text-dark">इंटर्न: ब्लॉकचेन तकनीक / साइबर सुरक्षा</h3><button class="text-gray-400 hover:text-gray-600 transition-colors" data-dialog-close=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x h-5 w-5" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div class="p-6 overflow-y-auto max-h-[60vh]"><div class="space-y-6"><div class="bg-blue-50 border border-blue-200 rounded-lg p-4"><h4 class="font-semibold text-blue-900 mb-2">इंटर्न पद: ब्लॉकचेन तकनीक / साइबर सुरक्षा</h4></div><div><h4 class="font-semibold text-dark mb-3">आवश्यकताएँ:</h4><div class="bg-gray-50 rounded-lg p-4 border border-gray-200"><ul class="list-disc list-inside space-y-2 text-secondary"><li>ब्लॉकचेन तकनीक और विकेंद्रीकृत प्रणालियों का ज्ञान</li><li>अच्छा प्रोग्रामिंग कौशल</li><li>ब्लॉकचेन फ़्रेमवर्क का अनुभव</li><li>स्मार्ट कॉन्ट्रैक्ट सुरक्षा और औपचारिक सत्यापन का ज्ञान</li></ul></div></div><div><h4 class="font-semibold text-dark mb-3">आवेदन कैसे करें:</h4><div class="mb-4"><h5 class="font-medium text-dark mb-2">क. सीवी/रिज़्यूमे:</h5><div class="bg-gray-50 rounded-lg p-4 border border-gray-200"><p class="text-secondary">अपना अद्यतन सीवी/रिज़्यूमे तैयार करें और ईमेल के साथ संलग्न करें।</p></div></div><div class="mb-4"><h5 class="font-medium text-dark mb-2">ख. विषय पंक्ति (अंग्रेज़ी में):</h5><div class="relative"><p class="text-secondary bg-gray-50 p-3 pr-12 rounded border">Application for Intern Position: Blockchain Technology/ Cybersecurity</p><button class="absolute right-2 top-2 p-1.5 rounded transition-all duration-200 bg-white text-gray-600 hover:bg-gray-100 border border-gray-300" data-copy="Application for Intern Position: Blockchain Technology/ Cybersecurity" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy h-4 w-4" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></div></div><div class="mb-4"><h5 class="font-medium text-dark mb-2">ग. ईमेल भेजें:</h5><div class="space-y-3"><div><div class="relative"><p class="text-secondary bg-gray-50 p-2 pr-12 rounded border">abut@iitbhilai.ac.in</p><button class="absolute right-2 top-2 p-1.5 rounded transition-all duration-200 bg-white text-gray-600 hover:bg-gray-100 border border-gray-300" data-copy="abut@iitbhilai.ac.in" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy h-3 w-3" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></div></div></div></div><div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mt-4"><p class="text-sm text-yellow-800"><strong>टिप्पणी:</strong> चयनित होने पर आपको ईमेल द्वारा आगे सूचित किया जाएगा।</p></div></div><div class="flex justify-end mt-6"><button class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors font-medium" data-dialog-close="">बंद करें</button></div></div></div></div></div></template>
+<template data-dialog-role="0" data-dialog-step="1"><div class="fixed inset-0 bg-black/85 flex items-center justify-center p-4 z-50" data-dialog=""><div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-hidden"><div class="border-b border-gray-200 p-4 flex items-center justify-between"><button class="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors" data-dialog-back=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left h-4 w-4" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>विषयों पर वापस जाएँ</button><h3 class="text-lg font-semibold text-dark">इंटर्न: एआई / एमएल / जनरेटिव मॉडलिंग</h3><button class="text-gray-400 hover:text-gray-600 transition-colors" data-dialog-close=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x h-5 w-5" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div class="p-6 overflow-y-auto max-h-[60vh]"><div class="space-y-6"><div class="bg-blue-50 border border-blue-200 rounded-lg p-4"><h4 class="font-semibold text-blue-900 mb-2">इंटर्न पद: एआई / एमएल / जनरेटिव मॉडलिंग</h4></div><div><h4 class="font-semibold text-dark mb-3">आवश्यकताएँ:</h4><div class="bg-gray-50 rounded-lg p-4 border border-gray-200"><ul class="list-disc list-inside space-y-2 text-secondary"><li>मज़बूत प्रोग्रामिंग कौशल वाले आईआईटी भिलाई के (द्वितीय / तृतीय वर्ष के) विद्यार्थियों को आवेदन के लिए प्रोत्साहित किया जाता है।</li><li>Python / PyTorch में उत्कृष्ट प्रोग्रामिंग कौशल</li><li>एमएल/डीएल फ़्रेमवर्क से परिचय</li><li>प्रायिकता, सांख्यिकी, रैखिक बीजगणित और ऑप्टिमाइज़ेशन का ठोस ज्ञान</li><li>इमेज प्रोसेसिंग, कंप्यूटर विज़न / एनएलपी / जनरेटिव मॉडलिंग का गहरा ज्ञान </li></ul></div></div><div><h4 class="font-semibold text-dark mb-3">आवेदन कैसे करें:</h4><div class="mb-4"><h5 class="font-medium text-dark mb-2">क. सीवी/रिज़्यूमे:</h5><div class="bg-gray-50 rounded-lg p-4 border border-gray-200"><p class="text-secondary">अपना अद्यतन सीवी/रिज़्यूमे तैयार करें और ईमेल के साथ संलग्न करें।</p></div></div><div class="mb-4"><h5 class="font-medium text-dark mb-2">ख. विषय पंक्ति (अंग्रेज़ी में):</h5><div class="relative"><p class="text-secondary bg-gray-50 p-3 pr-12 rounded border">Application for Intern Position: AI/ ML/ Generative Modeling</p><button class="absolute right-2 top-2 p-1.5 rounded transition-all duration-200 bg-white text-gray-600 hover:bg-gray-100 border border-gray-300" data-copy="Application for Intern Position: AI/ ML/ Generative Modeling" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy h-4 w-4" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></div></div><div class="mb-4"><h5 class="font-medium text-dark mb-2">ग. ईमेल भेजें:</h5><div class="space-y-3"><div><div class="relative"><p class="text-secondary bg-gray-50 p-2 pr-12 rounded border">abut@iitbhilai.ac.in</p><button class="absolute right-2 top-2 p-1.5 rounded transition-all duration-200 bg-white text-gray-600 hover:bg-gray-100 border border-gray-300" data-copy="abut@iitbhilai.ac.in" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy h-3 w-3" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></div></div></div></div><div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mt-4"><p class="text-sm text-yellow-800"><strong>टिप्पणी:</strong> चयनित होने पर आपको ईमेल द्वारा आगे सूचित किया जाएगा।</p></div></div><div class="flex justify-end mt-6"><button class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors font-medium" data-dialog-close="">बंद करें</button></div></div></div></div></div></template><template data-icon="check"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check h-4 w-4"><path d="M20 6 9 17l-5-5"></path></svg></template></div><div id="dialog-mount"></div><script src="js/site.js?v=20261214g"></script>
+</body></html>
