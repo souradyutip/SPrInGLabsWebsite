@@ -466,3 +466,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
   color: var(--muted);
   font-size: 16px;
 }
+
+#projects .proj-sub { margin-top: 20px; }
+#projects .proj-sub-title { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); margin: 0 0 10px; }
+#projects .proj-sub-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+#projects .proj-sub-list li { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+#projects .proj-sub-list h4 { font-size: 16px; font-weight: 600; margin: 0 0 4px; color: var(--ink); }
+#projects .proj-sub-list p { font-size: 14px; margin: 0; color: var(--muted, #555); line-height: 1.5; }
+#projects .proj-sub-list .prod-actions { padding-top: 10px; margin-top: 0; }
